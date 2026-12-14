@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <base target="_top">
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1">
+
+  <link
+    rel="icon"
+    type="image/png"
+    href="https://journal.scadindependent.org/public/site/images/tabrani/jip-official-logo.png">
+  <link rel="stylesheet" href="app.css">
+</head>
+
+<body>
+  <div class="public-app">
+    <header class="public-header">
+<div class="brand">
+  <div class="brand-logo">
+    <img
+      src="https://journal.scadindependent.org/public/site/images/tabrani/jip-official-logo.png"
+      alt="Jurnal Ilmiah Peuradeun Logo"
+      width="84"
+      height="84">
+  </div>
+
+  <div class="brand-text">
+    <h1>Jurnal Ilmiah Peuradeun</h1>
+    <p>Payment Confirmation</p>
+  </div>
+</div>
+    </header>
+
+    <main class="main-container">
+      <section class="public-card">
+        <div class="card-heading">
+          <h3>Find Invoice</h3>
+          <p>
+            Enter the Article ID and Invoice Number to display payment information.
+            The Article ID and Invoice Number must match the journal data.
+          </p>
+        </div>
+
+        <form
+          id="invoiceLookupForm"
+          onsubmit="lookupPublicInvoice(event)">
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="publicArticleId">
+                Article ID
+              </label>
+
+              <input
+                type="text"
+                id="publicArticleId"
+                autocomplete="off"
+                required>
+            </div>
+
+            <div class="form-group">
+              <label for="publicInvoiceNumber">
+                Invoice Number
+              </label>
+
+              <input
+                type="text"
+                id="publicInvoiceNumber"
+                autocomplete="off"
+                required>
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            class="primary-button">
+            Show Invoice
+          </button>
+        </form>
+      </section>
+
+      <section
+        id="paymentFormSection"
+        class="public-card"
+        hidden>
+
+        <div class="card-heading">
+          <h3>Payment Confirmation Form</h3>
+          <p>
+            Complete the payment information and
+            upload proof of payment.
+          </p>
+        </div>
+
+        <form
+          id="publicPaymentForm"
+          onsubmit="submitPublicPayment(event)">
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Article ID</label>
+              <input
+                type="text"
+                id="paymentArticleId"
+                readonly>
+            </div>
+
+            <div class="form-group">
+              <label>Invoice Number</label>
+              <input
+                type="text"
+                id="paymentInvoiceNumber"
+                readonly>
+            </div>
+
+            <div class="form-group full-width">
+              <label>Article Title</label>
+              <textarea
+                id="paymentArticleTitle"
+                rows="2"
+                readonly></textarea>
+            </div>
+
+            <div class="form-group">
+              <label>Total Amount</label>
+              <input
+                type="text"
+                id="paymentExpectedTotal"
+                readonly>
+            </div>
+
+            <div class="form-group">
+              <label for="payerEmail">Payer Email</label>
+              <input
+                type="email"
+                id="payerEmail"
+                class="form-control"
+                placeholder="Enter the payer's active email address"
+                autocomplete="email"
+                required>
+            </div>
+
+            <div class="form-group">
+              <label for="paymentPayerName">
+                Payer Name
+              </label>
+              <input
+                type="text"
+                id="paymentPayerName"
+                required>
+            </div>
+
+            <div class="form-group">
+              <label for="paymentDate">
+                Payment Date
+              </label>
+              <input
+                type="date"
+                id="paymentDate"
+                required>
+            </div>
+
+            <div class="form-group">
+              <label for="paymentAmountPaid">
+                Amount Paid
+              </label>
+              <input
+                type="number"
+                id="paymentAmountPaid"
+                min="1"
+                step="1"
+                required>
+            </div>
+
+            <div class="form-group">
+              <label for="paymentVia">
+                Payment Via
+              </label>
+
+              <select
+                id="paymentVia"
+                required>
+                <option value="">
+                  Pilih Payment Via
+                </option>
+                <option value="Bank Transfer">
+                  Bank Transfer
+                </option>
+                <option value="Mobile Banking">
+                  Mobile Banking
+                </option>
+                <option value="Internet Banking">
+                  Internet Banking
+                </option>
+                <option value="E-Wallet">
+                  E-Wallet
+                </option>
+                <option value="Other">
+                  Other
+                </option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="paymentBankName">
+                Bank Name/Pay App
+              </label>
+              <input
+                type="text"
+                id="paymentBankName"
+                required>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="paymentProofFile">
+                Proof of Payment
+              </label>
+
+              <input
+                type="file"
+                id="paymentProofFile"
+                accept=".pdf,.jpg,.jpeg,.png"
+                required>
+
+              <small>
+                PDF, JPG, JPEG, or PNG format.
+                Maximum 1 MB.
+              </small>
+            </div>
+          </div>
+
+          <div class="button-row">
+            <button
+              type="submit"
+              class="primary-button">
+              Send Payment Confirmation
+            </button>
+
+            <button
+              type="button"
+              class="secondary-button"
+              onclick="resetPublicPaymentForm()">
+              Clear Form
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section
+        id="paymentSuccessSection"
+        class="public-card success-card"
+        hidden>
+
+        <h3>Payment Confirmation Sent Successfully</h3>
+
+        <p>
+          Save the Payment Confirmation Code below
+          as proof of delivery.
+        </p>
+
+        <div
+          id="publicConfirmationCode"
+          class="confirmation-code"></div>
+      </section>
+
+      <div
+        id="publicMessage"
+        class="message-box"
+        hidden></div>
+    </main>
+
+    <footer class="public-footer">
+      <strong>SCAD Independent</strong>
+      <span>
+        Advancing Knowledge, Empowering Humanity
+      </span>
+      <small class="footer-developer-credit">
+        This application is developed by Tabrani ZA
+      </small>
+    </footer>
+  </div>
+
+  <div
+    id="publicLoading"
+    class="loading-overlay"
+    hidden>
+
+    <div class="loading-card">
+      <div class="spinner"></div>
+      <p id="publicLoadingText">
+        Processing...
+      </p>
+    </div>
+  </div>
+  <script>
+    const paymentQuery_ = new URLSearchParams(window.location.search || '');
+    window.JIP_PAYMENT_PREFILL = {
+      articleId: paymentQuery_.get('articleId') || '',
+      invoiceNumber: paymentQuery_.get('invoiceNumber') || ''
+    };
+  </script>
+  <script src="config.js"></script>
+  <script src="github.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
